@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Экран входа -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.friendsurvey.LoginFragment"
+        android:label="Вход"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_main_content"
+            app:destination="@id/activeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Экран регистрации -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.friendsurvey.RegisterFragment"
+        android:label="Регистрация"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Экраны основного приложения (с вкладками) -->
+    <fragment
+        android:id="@+id/activeFragment"
+        android:name="com.example.friendsurvey.ActiveFragment"
+        android:label="Активные опросы"
+        tools:layout="@layout/fragment_active" />
+
+    <fragment
+        android:id="@+id/createFragment"
+        android:name="com.example.friendsurvey.CreateFragment"
+        android:label="Создать опрос"
+        tools:layout="@layout/fragment_create" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.friendsurvey.ProfileFragment"
+        android:label="Профиль"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/resultsFragment"
+        android:name="com.example.friendsurvey.ResultsFragment"
+        android:label="Результаты"
+        tools:layout="@layout/fragment_results" />
+
+</navigation>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Отступ сверху для динамически добавляемых полей вариантов ответа -->
+    <dimen name="option_field_margin">8dp</dimen>
+</resources>

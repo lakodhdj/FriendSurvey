@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/auth_graph">
+
+    <navigation android:id="@+id/auth_graph"
+        app:startDestination="@id/loginFragment">
+        <fragment
+            android:id="@+id/loginFragment"
+            android:name="com.example.friendsurvey.ui.login.LoginFragment"
+            android:label="fragment_login"
+            tools:layout="@layout/fragment_login" >
+            <action
+                android:id="@+id/action_loginFragment_to_registrationFragment"
+                app:destination="@id/registrationFragment" />
+            <action
+                android:id="@+id/action_loginFragment_to_main_app_graph"
+                app:destination="@id/main_app_graph" />
+        </fragment>
+        <fragment
+            android:id="@+id/registrationFragment"
+            android:name="com.example.friendsurvey.ui.registration.RegistrationFragment"
+            android:label="fragment_registration"
+            tools:layout="@layout/fragment_registration" >
+            <action
+                android:id="@+id/action_registrationFragment_to_loginFragment"
+                app:destination="@id/loginFragment" />
+            <action
+                android:id="@+id/action_registrationFragment_to_main_app_graph"
+                app:destination="@id/main_app_graph" />
+        </fragment>
+    </navigation>
+
+    <navigation android:id="@+id/main_app_graph"
+        app:startDestination="@id/nav_create">
+        <fragment
+            android:id="@+id/nav_create"
+            android:name="com.example.friendsurvey.ui.create.CreateFragment"
+            android:label="@string/menu_create"
+            tools:layout="@layout/fragment_create" />
+
+        <fragment
+            android:id="@+id/activeFragment"
+            android:name="com.example.friendsurvey.ui.active.ActiveFragment"
+            android:label="@string/menu_active"
+            tools:layout="@layout/fragment_active">
+            <action
+                android:id="@+id/action_activeFragment_to_editSurveyFragment"
+                app:destination="@id/nav_edit_survey" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_surveys"
+            android:name="com.example.friendsurvey.ui.surveys.SurveysFragment"
+            android:label="@string/menu_surveys"
+            tools:layout="@layout/fragment_surveys" >
+            <action
+                android:id="@+id/action_surveysFragment_to_takeSurveyFragment"
+                app:destination="@id/takeSurveyFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/takeSurveyFragment"
+            android:name="com.example.friendsurvey.ui.takesurvey.TakeSurveyFragment"
+            android:label="Пройти опрос"
+            tools:layout="@layout/fragment_take_survey" >
+            <argument
+                android:name="surveyId"
+                app:argType="long" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_results"
+            android:name="com.example.friendsurvey.ui.results.ResultsFragment"
+            android:label="@string/menu_results"
+            tools:layout="@layout/fragment_results" >
+            <action
+                android:id="@+id/action_resultsFragment_to_surveyResultsDetailFragment"
+                app:destination="@id/surveyResultsDetailFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/surveyResultsDetailFragment"
+            android:name="com.example.friendsurvey.ui.results.SurveyResultsDetailFragment"
+            android:label="Результаты опроса"
+            tools:layout="@layout/fragment_survey_results_detail" >
+            <argument
+                android:name="surveyId"
+                app:argType="long" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_profile"
+            android:name="com.example.friendsurvey.ui.profile.ProfileFragment"
+            android:label="@string/menu_profile"
+            tools:layout="@layout/fragment_profile" />
+
+        <fragment
+            android:id="@+id/nav_edit_survey"
+            android:name="com.example.friendsurvey.ui.edit.EditSurveyFragment"
+            android:label="Редактирование опроса"
+            tools:layout="@layout/fragment_edit_survey">
+            <argument
+                android:name="surveyId"
+                app:argType="long" />
+        </fragment>
+    </navigation>
+
+</navigation>
